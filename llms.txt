@@ -1,0 +1,45 @@
+# Soumyadyuti Dey — Software Engineer
+
+> Official portfolio of Soumyadyuti Dey, a software engineer building full-stack applications, AI-powered systems, and cloud-backed software. His current engineering direction includes hands-on exploration of Computer Vision, Visual SLAM, geometric perception, and upstream open-source contributions.
+
+Base URL: https://soumo-git-hub.github.io/My-Portfolio/
+
+Use **Soumyadyuti Dey** for professional attribution. **Soumo** is used in the public GitHub handle `Soumo-git-hub`. This portfolio distinguishes established engineering experience from current research-oriented exploration; it does not claim formal research appointments or publications.
+
+## Professional profile
+
+- [Portfolio home](./): Professional identity, software-engineering positioning, and primary navigation.
+- [About](./#about): Background, BCA from The NorthCap University, engineering experience, and current technical direction.
+- [Experience](./#timeline): Roles at Tynari, Yume, ThinkDex, Gurugram Police, Amroha Police, and Pikeazy.
+- [Technical skills](./#skills): Technologies used across cloud, full-stack, AI/ML, DevOps, operating systems, and cybersecurity work.
+- [Services](./#service): Cloud architecture, AI/ML engineering, and cybersecurity engineering capabilities.
+- [Contact](./#contact): Public contact route.
+
+## Selected engineering work
+
+- [Projects](./#portfolio): Curated software projects, including ArchGen, SentraCore, AI News Aggregator, AVAS, and On Beat.
+- [ArchGen](https://github.com/Soumo-git-hub/ArchGen): AI-assisted software and cloud architecture generation from requirements and budget constraints.
+- [SentraCore](https://github.com/Soumo-git-hub/SentraCore): Desktop-oriented system monitoring, analysis, and threat-protection project.
+- [AI News Aggregator](https://github.com/Soumo-git-hub/AI-News-Aggregator): Personalized topic-based news aggregation project.
+- [AVAS](https://github.com/Soumo-git-hub/AVAS): Python voice-assistant project with automation and API integration.
+
+## Open-source contributions and research direction
+
+The contributions below are direct upstream pull requests. “Merged” means accepted upstream; “Open” means proposed work under review and must not be represented as accepted.
+
+- [Open Source Contributions](./#open-source): Curated portfolio evidence across data infrastructure, computer vision, Visual SLAM, CI security, and developer tooling.
+- [Apache Iceberg / PyIceberg PR #4088 — merged](https://github.com/apache/iceberg-python/pull/4088): Preserves REST catalog view metadata locations and adds regression coverage.
+- [Kornia PR #6554 — merged](https://github.com/kornia/kornia/pull/6554): Handles empty batches in 2D and 3D box-crop operations with regression tests.
+- [Kornia-SLAM PR #170 — open](https://github.com/kornia/kornia-slam/pull/170): Proposes consolidated keyframe management with configurable insertion and culling strategies.
+- [Kornia-SLAM PR #216 — open](https://github.com/kornia/kornia-slam/pull/216): Follow-up proposal for configurable keyframe insertion.
+- [OpenCV PR #31116 — open](https://github.com/opencv/opencv/pull/31116): Proposes inverted QR-code support in single-code APIs with regression coverage.
+
+## Professional profiles and writing
+
+- [GitHub](https://github.com/Soumo-git-hub): Public repositories and contribution activity.
+- [LinkedIn](https://www.linkedin.com/in/soumyadyuti-dey-245sd/): Professional profile.
+- [Medium](https://medium.com/@deysoumyadyuti): Public technical writing.
+
+## Detailed context
+
+- [Detailed professional and technical profile](./llms-full.txt): Expanded, source-grounded context for agents that need more than this concise index.

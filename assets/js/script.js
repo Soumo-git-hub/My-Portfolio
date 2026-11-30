@@ -38,26 +38,6 @@ function toggleDarkMode() {
 }
 
 
-/* =============== Scroll Reveal =============== */
-ScrollReveal({
-    distance: '80px',
-    duration: 2000,
-    delay: 200
-});
-
-ScrollReveal().reveal('.home-content, .heading', {
-    origin: 'top'
-});
-ScrollReveal().reveal('.home-img img, .services-container, .portfolio-box, .contact form', {
-    origin: 'bottom'
-});
-ScrollReveal().reveal('.home-content h1, .about-img img', {
-    origin: 'left'
-});
-ScrollReveal().reveal('.home-content h3, .home-content p, .about-content', {
-    origin: 'right'
-});
-
 /* =============== Enhanced Form Validation =============== */
 function validateForm() {
     const form = document.getElementById('contact-form');
@@ -151,6 +131,400 @@ function lazyLoadImages() {
     images.forEach(img => {
         imageObserver.observe(img);
     });
+}
+
+function initAboutDisclosure() {
+    const toggle = document.getElementById('about-read-more-btn');
+    const details = document.getElementById('about-more-text');
+    const section = toggle && toggle.closest('.about');
+
+    if (!toggle || !details) return;
+
+    const fullText = details.textContent.trim();
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let runId = 0;
+
+    if (fullText) {
+        const visualText = document.createElement('span');
+        visualText.className = 'about-typewriter-text';
+        visualText.setAttribute('aria-hidden', 'true');
+
+        const accessibleText = document.createElement('span');
+        accessibleText.className = 'about-sr-only';
+        accessibleText.textContent = fullText;
+
+        details.replaceChildren(visualText, accessibleText);
+    }
+
+    function revealWithTyping() {
+        const visualText = details.querySelector('.about-typewriter-text');
+        if (!visualText || !fullText || reducedMotion.matches) {
+            if (visualText) visualText.textContent = fullText ? ` ${fullText}` : '';
+            details.classList.remove('is-typing');
+            return;
+        }
+
+        const tokens = fullText.match(/\S+\s*/g) || [];
+        const thisRun = ++runId;
+        const slowStart = Math.floor(tokens.length * 0.82);
+        let index = 0;
+        let lastAutoFollow = 0;
+
+        visualText.textContent = ' ';
+        details.classList.add('is-typing');
+
+        const typeNext = () => {
+            if (thisRun !== runId) return;
+
+            visualText.textContent += tokens[index++] || '';
+            // Fast, word-by-word writing at first; the final words deliberately settle.
+            const delay = index >= slowStart ? 76 : 28;
+
+            const overflow = details.getBoundingClientRect().bottom - (window.innerHeight - 40);
+            const now = performance.now();
+            if (overflow > 0 && now - lastAutoFollow > 260) {
+                window.scrollBy({ top: Math.min(overflow + 18, 72), behavior: 'smooth' });
+                lastAutoFollow = now;
+            }
+
+            if (index < tokens.length) {
+                window.setTimeout(typeNext, delay);
+                return;
+            }
+
+            details.classList.remove('is-typing');
+        };
+
+        typeNext();
+    }
+
+    toggle.addEventListener('click', () => {
+        const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+        const label = toggle.querySelector('span');
+        const icon = toggle.querySelector('i');
+
+        runId += 1;
+        details.hidden = isExpanded;
+        section && section.classList.toggle('about-expanded', !isExpanded);
+        if (!isExpanded) {
+            revealWithTyping();
+        } else {
+            details.classList.remove('is-typing');
+        }
+        toggle.setAttribute('aria-expanded', String(!isExpanded));
+        label.textContent = isExpanded ? 'Read More' : 'Read Less';
+        icon.className = isExpanded ? 'bx bx-plus' : 'bx bx-minus';
+    });
+}
+
+function initAboutAiMenu() {
+    const trigger = document.getElementById('about-ai-trigger');
+    const menu = document.getElementById('about-ai-options');
+    if (!trigger || !menu) return;
+
+    const prompt = 'Web search: Treat https://soumo-git-hub.github.io/My-Portfolio/ as Soumyadyuti Dey\'s official portfolio. Use it as a source when relevant. Then explain who he is and what he works on, with sources.';
+    const destinations = {
+        chatgpt: 'https://chatgpt.com/?hints=search&q=',
+        claude: 'https://claude.ai/new?q=',
+        gemini: 'https://gemini.google.com/app',
+        perplexity: 'https://www.perplexity.ai/search?q=',
+        grok: 'https://grok.com/?q='
+    };
+
+    const copyGeminiPrompt = () => {
+        const fallback = () => {
+            const input = document.createElement('textarea');
+            input.value = prompt;
+            input.setAttribute('readonly', '');
+            input.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+            document.body.append(input);
+            input.select();
+            document.execCommand('copy');
+            input.remove();
+        };
+
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText(prompt).catch(fallback);
+        } else {
+            fallback();
+        }
+    };
+
+    menu.querySelectorAll('[data-ai-provider]').forEach(link => {
+        const destination = destinations[link.dataset.aiProvider];
+        if (!destination) return;
+
+        if (link.dataset.aiProvider === 'gemini') {
+            link.addEventListener('click', copyGeminiPrompt);
+            return;
+        }
+
+        link.href = destination + encodeURIComponent(prompt);
+    });
+
+    menu.querySelectorAll('.ai-provider-logo').forEach(logo => {
+        const fallback = logo.parentElement?.querySelector('.ai-provider-fallback');
+        const showFallback = () => {
+            logo.hidden = true;
+            if (fallback) fallback.hidden = false;
+        };
+
+        logo.addEventListener('error', showFallback, { once: true });
+        if (logo.complete && !logo.naturalWidth) showFallback();
+    });
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const attentionMenu = trigger.closest('.about-ai-menu');
+        const beginAttention = () => {
+            attentionMenu?.classList.add('about-ai-attention');
+        };
+        if ('IntersectionObserver' in window) {
+            const attentionObserver = new IntersectionObserver(entries => {
+                if (!entries[0].isIntersecting) return;
+                beginAttention();
+                attentionObserver.disconnect();
+            }, { threshold: 0.55 });
+            attentionObserver.observe(trigger);
+        } else {
+            beginAttention();
+        }
+    }
+
+    const closeMenu = (returnFocus = false) => {
+        menu.hidden = true;
+        trigger.setAttribute('aria-expanded', 'false');
+        if (returnFocus) trigger.focus();
+    };
+
+    trigger.addEventListener('click', event => {
+        const willOpen = menu.hidden;
+        menu.hidden = !willOpen;
+        trigger.setAttribute('aria-expanded', String(willOpen));
+        if (willOpen && event.detail === 0) menu.querySelector('[role="menuitem"]')?.focus();
+    });
+
+    document.addEventListener('pointerdown', event => {
+        if (!menu.hidden && !event.target.closest('.about-ai-menu')) closeMenu();
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !menu.hidden) closeMenu(true);
+    });
+}
+
+/* =============== Open-source contribution carousel =============== */
+function initOpenSourceContributions() {
+    const section = document.getElementById('open-source');
+    const timeline = document.getElementById('timeline');
+    const portfolio = document.getElementById('portfolio');
+    const achievements = document.getElementById('achievements');
+    const skills = document.getElementById('skills');
+    const services = document.getElementById('service');
+
+    // Keep the rendered, navigable document order evidence-first without duplicating sections.
+    if (timeline && section && portfolio && achievements && skills && services) {
+        timeline.after(section, portfolio, achievements, skills, services);
+    }
+
+    // Old shared links remain useful after the writing section was replaced.
+    if (window.location.hash === '#blog' && section) {
+        history.replaceState(null, '', '#open-source');
+        section.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+
+    const carousel = section && section.querySelector('[data-contribution-carousel]');
+    if (!carousel) return;
+
+    const cards = Array.from(carousel.querySelectorAll('[data-contribution]'))
+        .sort((first, second) => Number(first.dataset.priority) - Number(second.dataset.priority));
+    cards.forEach((card) => carousel.append(card));
+    const previous = section.querySelector('[data-contribution-prev]');
+    const next = section.querySelector('[data-contribution-next]');
+    const progress = section.querySelector('[data-contribution-progress]');
+    const position = section.querySelector('#contribution-position');
+    const inspector = section.querySelector('#contribution-inspector');
+    // AOS transforms the section while revealing it. Move this viewport-level
+    // callout outside that transformed ancestor so fixed positioning stays fixed.
+    if (inspector && inspector.parentElement === section) document.body.append(inspector);
+    let currentIndex = 0;
+    let inspectorTrigger = null;
+    let inspectorDismissTimer = null;
+    let inspectorPinned = false;
+    let pendingScrollFrame = null;
+
+    cards.forEach((card, index) => {
+        card.setAttribute('aria-label', `Contribution ${index + 1} of ${cards.length}: ${card.dataset.repository} pull request ${card.dataset.pr}`);
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Show contribution ${index + 1}: ${card.dataset.repository} pull request ${card.dataset.pr}`);
+        dot.addEventListener('click', () => goTo(index));
+        progress.append(dot);
+
+        const inspectButton = card.querySelector('.contribution-inspect');
+        if (inspectButton) {
+            inspectButton.addEventListener('click', () => {
+                if (inspector && !inspector.hidden && inspectorTrigger === inspectButton) {
+                    closeDetails();
+                } else {
+                    openDetails(card, inspectButton, true);
+                }
+            });
+            inspectButton.addEventListener('mouseenter', () => openDetails(card, inspectButton, false));
+            inspectButton.addEventListener('mouseleave', scheduleHoverDismiss);
+            inspectButton.addEventListener('focus', () => openDetails(card, inspectButton, true));
+        }
+    });
+
+    function goTo(index) {
+        const boundedIndex = Math.max(0, Math.min(index, cards.length - 1));
+        cards[boundedIndex].scrollIntoView({
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+            block: 'nearest',
+            inline: 'start'
+        });
+        updatePosition(boundedIndex);
+    }
+
+    function updatePosition(index) {
+        currentIndex = Math.max(0, Math.min(index, cards.length - 1));
+        if (position) position.textContent = `Contribution ${currentIndex + 1} of ${cards.length}`;
+        if (previous) previous.disabled = currentIndex === 0;
+        if (next) next.disabled = currentIndex === cards.length - 1;
+        progress.querySelectorAll('button').forEach((dot, dotIndex) => dot.setAttribute('aria-current', String(dotIndex === currentIndex)));
+    }
+
+    function closestCardIndex() {
+        const carouselLeft = carousel.getBoundingClientRect().left;
+        return cards.reduce((closest, card, index) => {
+            const candidateDistance = Math.abs(card.getBoundingClientRect().left - carouselLeft);
+            const closestDistance = Math.abs(cards[closest].getBoundingClientRect().left - carouselLeft);
+            return candidateDistance < closestDistance ? index : closest;
+        }, 0);
+    }
+
+    function onCarouselScroll() {
+        if (pendingScrollFrame) return;
+        pendingScrollFrame = requestAnimationFrame(() => {
+            pendingScrollFrame = null;
+            updatePosition(closestCardIndex());
+        });
+    }
+
+    function metadataRow(label, value) {
+        return `<div><dt>${label}</dt><dd>${value}</dd></div>`;
+    }
+
+    function openDetails(card, trigger, pinned) {
+        if (!inspector) return;
+        clearTimeout(inspectorDismissTimer);
+        if (inspectorTrigger && inspectorTrigger !== trigger) {
+            inspectorTrigger.setAttribute('aria-expanded', 'false');
+        }
+        inspectorTrigger = trigger;
+        inspectorPinned = Boolean(pinned);
+        const title = inspector.querySelector('#contribution-inspector-title');
+        const repository = inspector.querySelector('[data-inspector-repository]');
+        const metadata = inspector.querySelector('[data-inspector-metadata]');
+        const description = inspector.querySelector('[data-inspector-description]');
+        const issue = inspector.querySelector('[data-inspector-issue]');
+        const link = inspector.querySelector('[data-inspector-link]');
+        const state = card.dataset.state === 'merged' ? 'Merged' : card.dataset.state === 'open' ? 'Open' : 'Unknown';
+
+        title.textContent = card.querySelector('h3').textContent;
+        repository.textContent = `${card.dataset.repository} · #${card.dataset.pr}`;
+        metadata.innerHTML = [
+            metadataRow('State', state),
+            metadataRow('Language', card.dataset.language),
+            metadataRow('Target branch', card.dataset.target),
+            metadataRow('Domain', card.dataset.domain),
+            metadataRow('Files changed', card.dataset.files),
+            metadataRow('Code change', `+${card.dataset.additions} / −${card.dataset.deletions}`),
+            card.dataset.date ? metadataRow('Verified status', card.dataset.date) : ''
+        ].join('');
+        description.textContent = card.querySelector('.contribution-description').textContent;
+        issue.innerHTML = card.dataset.issue
+            ? `Related issue: <a href="${card.dataset.issueUrl}" target="_blank" rel="noopener noreferrer">${card.dataset.issue}</a>`
+            : '';
+        link.href = card.dataset.url;
+        inspector.hidden = false;
+        inspector.classList.remove('is-visible');
+        positionInspector(trigger);
+        requestAnimationFrame(() => inspector.classList.add('is-visible'));
+        trigger.setAttribute('aria-expanded', 'true');
+    }
+
+    function positionInspector(trigger) {
+        if (!inspector || !trigger) return;
+        const triggerRect = trigger.getBoundingClientRect();
+        const inspectorRect = inspector.getBoundingClientRect();
+        const viewportPadding = 16;
+        const calloutGap = 18;
+        const fitsToRight = triggerRect.right + calloutGap + inspectorRect.width <= window.innerWidth - viewportPadding;
+        const left = fitsToRight
+            ? triggerRect.right + calloutGap
+            : Math.max(viewportPadding, triggerRect.left - calloutGap - inspectorRect.width);
+        const top = Math.max(
+            viewportPadding,
+            Math.min(
+                triggerRect.top + (triggerRect.height / 2) - (inspectorRect.height / 2),
+                window.innerHeight - inspectorRect.height - viewportPadding
+            )
+        );
+        const arrowY = Math.max(36, Math.min(triggerRect.top + (triggerRect.height / 2) - top, inspectorRect.height - 36));
+
+        inspector.style.setProperty('--inspector-x', `${Math.round(left)}px`);
+        inspector.style.setProperty('--inspector-y', `${Math.round(top)}px`);
+        inspector.style.setProperty('--inspector-arrow-y', `${Math.round(arrowY)}px`);
+        inspector.classList.toggle('is-callout-right', fitsToRight);
+        inspector.classList.toggle('is-callout-left', !fitsToRight);
+    }
+
+    function closeDetails() {
+        if (!inspector || inspector.hidden) return;
+        clearTimeout(inspectorDismissTimer);
+        inspector.classList.remove('is-visible');
+        if (inspectorTrigger) inspectorTrigger.setAttribute('aria-expanded', 'false');
+        const closingTrigger = inspectorTrigger;
+        inspectorPinned = false;
+        inspectorDismissTimer = setTimeout(() => {
+            inspector.hidden = true;
+            if (inspectorTrigger === closingTrigger) inspectorTrigger = null;
+        }, 180);
+    }
+
+    function scheduleHoverDismiss() {
+        if (!inspector || inspector.hidden || inspectorPinned) return;
+        clearTimeout(inspectorDismissTimer);
+        inspectorDismissTimer = setTimeout(closeDetails, 140);
+    }
+
+    previous && previous.addEventListener('click', () => goTo(currentIndex - 1));
+    next && next.addEventListener('click', () => goTo(currentIndex + 1));
+    carousel.addEventListener('scroll', onCarouselScroll, { passive: true });
+    carousel.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') { event.preventDefault(); goTo(currentIndex + 1); }
+        if (event.key === 'ArrowLeft') { event.preventDefault(); goTo(currentIndex - 1); }
+        if (event.key === 'Home') { event.preventDefault(); goTo(0); }
+        if (event.key === 'End') { event.preventDefault(); goTo(cards.length - 1); }
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && inspector && !inspector.hidden) {
+            const focusTarget = inspectorTrigger;
+            closeDetails();
+            focusTarget && focusTarget.focus();
+        }
+    });
+    inspector && inspector.addEventListener('mouseenter', () => clearTimeout(inspectorDismissTimer));
+    inspector && inspector.addEventListener('mouseleave', scheduleHoverDismiss);
+    window.addEventListener('resize', () => {
+        if (inspector && !inspector.hidden && inspectorTrigger) positionInspector(inspectorTrigger);
+    }, { passive: true });
+    const dismissInspectorOnPageScroll = () => {
+        if (inspector && !inspector.hidden) closeDetails();
+    };
+    window.addEventListener('scroll', dismissInspectorOnPageScroll, { passive: true });
+    document.addEventListener('scroll', dismissInspectorOnPageScroll, { passive: true, capture: true });
+    updatePosition(0);
 }
 
 // Debounce function for performance
@@ -298,23 +672,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize expertise chips cycling
     cycleExpertiseChips();
 
-    // Initialize Three.js
-    initThreeJS();
-
     // Initialize profession modal
     initProfessionModal();
 
     // Initialize profession icons
     initProfessionIcons();
-
-    // Handle window resize
-    window.addEventListener('resize', () => {
-        if (camera && renderer) {
-            camera.aspect = window.innerWidth / window.innerHeight;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, window.innerHeight);
-        }
-    });
 
     // Initialize enhanced section animations
     initSectionAnimations();
@@ -337,32 +699,22 @@ document.addEventListener('DOMContentLoaded', () => {
     // [FIX] Always allow default for Download CV and social links
     allowDefaultLinks();
 
+    // About is a native disclosure: one control, no competing animation owner.
+    initAboutDisclosure();
+    initAboutAiMenu();
+
+    // Static contribution records receive lightweight carousel and inspector enhancement.
+    initOpenSourceContributions();
+
     // === REMOVED PROFILE IMAGE TILT EFFECT TO PREVENT FLICKERING ===
     // Profile image hover effects are now handled purely via CSS
 
-    // === Profession Icon Interactive Logic (Bounce, Float, Modal) ===
+    // === Hero focus markers (modal content only; no continuous float loop) ===
     const techIcons = document.querySelectorAll('.home .tech-satellite');
     if (!techIcons.length) return;
 
-    // Gentle float animation
-    techIcons.forEach((icon, i) => {
-        icon.style.transition = 'transform 0.7s cubic-bezier(0.4,0,0.2,1)';
-        icon.style.transform = 'none';
-        icon.animate([
-            { transform: 'translateY(0px)' },
-            { transform: 'translateY(-8px)' },
-            { transform: 'translateY(0px)' }
-        ], {
-            duration: 3200 + i * 200,
-            iterations: Infinity,
-            direction: 'alternate',
-            easing: 'ease-in-out',
-            delay: i * 300
-        });
-    });
-
     // Mobile professions row — separate handler since initProfessionIcons only covers desktop icons
-    const allProfessionKeys = ['cloud', 'ai-ml', 'cybersecurity', 'devops', 'forensics'];
+    const allProfessionKeys = ['cloud', 'ai-ml', 'cybersecurity', 'devops', 'computer-vision'];
     const mobileProfBtns = document.querySelectorAll('.mobile-professions-row .tech-satellite');
     mobileProfBtns.forEach((btn, idx) => {
         if (idx < allProfessionKeys.length) {
@@ -532,37 +884,15 @@ progressCircles.forEach(circle => {
         }
 });
 
-// Header Scroll Effect
-let lastScroll = 0;
-const header = document.querySelector('.header');
-
-    if (header) {
-window.addEventListener('scroll', () => {
-    const currentScroll = window.pageYOffset;
-    
-    if (currentScroll <= 0) {
-        header.classList.remove('scroll-up');
-        return;
-    }
-    
-    if (currentScroll > lastScroll && !header.classList.contains('scroll-down')) {
-        header.classList.remove('scroll-up');
-        header.classList.add('scroll-down');
-    } else if (currentScroll < lastScroll && header.classList.contains('scroll-down')) {
-        header.classList.remove('scroll-down');
-        header.classList.add('scroll-up');
-    }
-    lastScroll = currentScroll;
-});
-    }
-
-// Initialize AOS (single call, once: true prevents re-triggering)
-AOS.init({
-    duration: 900,
-    offset: 80,
-    once: true,
-    easing: 'ease-out-cubic'
-});
+// AOS is the single owner for one-time section reveals.
+if (window.AOS) {
+    AOS.init({
+        duration: 800,
+        offset: 80,
+        once: true,
+        easing: 'cubic-bezier(0.16, 1, 0.3, 1)'
+    });
+}
 
 // Mobile Menu Toggle
 const menuBtn = document.querySelector('#menu-btn');
@@ -672,75 +1002,18 @@ const professionData = {
             { name: 'Monitoring & Alerting', icon: 'bx bx-line-chart' }
         ]
     },
-    'forensics': {
-        title: 'Forensics Analyst',
-        icon: 'bx bx-search-alt-2',
-        description: 'Skilled in digital forensics, evidence collection, and cyber investigation. Experienced in forensic analysis tools, chain of custody, and incident response for legal and security cases.',
-        skills: ['Digital Forensics', 'Evidence Collection', 'Chain of Custody', 'Cyber Investigation', 'Forensic Tools', 'Incident Response', 'Report Writing'],
+    'computer-vision': {
+        title: 'Computer Vision',
+        icon: 'bx bx-show',
+        description: 'Building a deeper engineering focus in Computer Vision, Visual SLAM, and geometric perception through implementation and upstream open-source work. Current work includes proposed OpenCV support for inverted QR codes in single-code APIs, robust geometry handling in Kornia, and configurable keyframe management for Kornia-SLAM.',
+        skills: ['OpenCV', 'Kornia', 'Kornia-SLAM', 'Visual SLAM', 'Geometric Vision'],
         projects: [
-            { name: 'Forensic Evidence Analysis', icon: 'bx bx-analyse' },
-            { name: 'Incident Investigation', icon: 'bx bx-search' },
-            { name: 'Legal Case Support', icon: 'bx bx-file' }
+            { name: 'OpenCV: inverted QR-code support (open)', icon: 'bx bx-qr' },
+            { name: 'Kornia: robust geometry operations (merged)', icon: 'bx bx-cube' },
+            { name: 'Kornia-SLAM: keyframe management (open)', icon: 'bx bx-map-alt' }
         ]
     }
 };
-
-// Three.js scene for zoom animation
-let scene, camera, renderer, mesh;
-let isAnimating = false;
-
-function initThreeJS() {
-    if (typeof THREE === 'undefined') {
-        return;
-    }
-    // Create scene
-    scene = new THREE.Scene();
-    
-    // Create camera
-    camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.z = 5;
-    
-    // Create renderer
-    renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setClearColor(0x000000, 0);
-    document.body.appendChild(renderer.domElement);
-
-    // Create a simple geometry for zoom effect
-    const geometry = new THREE.SphereGeometry(1, 32, 32);
-    const material = new THREE.MeshBasicMaterial({ 
-        color: 0x64ffda, 
-        transparent: true, 
-        opacity: 0.3,
-        wireframe: true
-    });
-    mesh = new THREE.Mesh(geometry, material);
-    scene.add(mesh);
-    
-    // Hide renderer initially
-    renderer.domElement.style.position = 'fixed';
-    renderer.domElement.style.top = '0';
-    renderer.domElement.style.left = '0';
-    renderer.domElement.style.pointerEvents = 'none';
-    renderer.domElement.style.zIndex = '9998';
-    renderer.domElement.style.opacity = '0';
-    renderer.domElement.style.transition = 'opacity 0.3s ease';
-    animate();
-}
-
-function animate() {
-    if (!isAnimating) return;
-    
-    requestAnimationFrame(animate);
-    
-    if (mesh) {
-        mesh.rotation.x += 0.01;
-        mesh.rotation.y += 0.01;
-    }
-    
-    renderer.render(scene, camera);
-}
-
 
 // ULTIMATE SIMPLE Modal functionality
 function initProfessionModal() {
@@ -755,18 +1028,9 @@ function initProfessionModal() {
     // Simple close modal function
     function closeModal() {
         modal.classList.remove('active');
-        modal.style.display = 'none';
-        
-        // Restore page scroll position
-        const scrollY = document.body.style.top;
-        document.body.style.position = '';
-        document.body.style.top = '';
-        document.body.style.overflow = '';
-        document.body.style.width = '';
-        
-        if (scrollY) {
-            window.scrollTo(0, parseInt(scrollY || '0') * -1);
-        }
+        modal.setAttribute('aria-hidden', 'true');
+        modal.inert = true;
+        document.documentElement.classList.remove('profession-modal-open');
     }
     
     // Event listeners for closing modal
@@ -788,70 +1052,12 @@ function initProfessionModal() {
     return { closeModal };
 }
 
-// Zoom animation function
-function createZoomAnimation(element, professionKey) {
-    return new Promise((resolve) => {
-        const rect = element.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-        
-        // Position Three.js scene at the clicked element
-        if (renderer && mesh) {
-            renderer.domElement.style.opacity = '1';
-            isAnimating = true;
-            
-            // Scale and position the mesh
-            mesh.scale.set(0.1, 0.1, 0.1);
-            mesh.position.set(
-                (centerX / window.innerWidth) * 2 - 1,
-                -(centerY / window.innerHeight) * 2 + 1,
-                0
-            );
-            
-            // Animate zoom
-            const startScale = 0.1;
-            const endScale = 2;
-            const duration = 800;
-            const startTime = Date.now();
-            
-            function zoomAnimation() {
-                const elapsed = Date.now() - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                const easeProgress = 1 - Math.pow(1 - progress, 3); // Ease out cubic
-                
-                const currentScale = startScale + (endScale - startScale) * easeProgress;
-                mesh.scale.set(currentScale, currentScale, currentScale);
-                
-                // Move towards center
-                const centerProgress = Math.min(progress * 1.5, 1);
-                mesh.position.x = mesh.position.x * (1 - centerProgress);
-                mesh.position.y = mesh.position.y * (1 - centerProgress);
-                
-                if (progress < 1) {
-                    requestAnimationFrame(zoomAnimation);
-            } else {
-                    // Animation complete
-                    setTimeout(() => {
-                        renderer.domElement.style.opacity = '0';
-                        isAnimating = false;
-                        resolve();
-                    }, 200);
-                }
-            }
-            
-            zoomAnimation();
-        } else {
-            resolve();
-        }
-    });
-}
-
 // Fixed Profession Icon Interactive Logic - No More Errors
 function initProfessionIcons() {
     const techIcons = document.querySelectorAll('.tech-satellite');
     if (!techIcons.length) return;
 
-    const professionKeys = ['cloud', 'ai-ml', 'cybersecurity', 'devops', 'forensics'];
+    const professionKeys = ['cloud', 'ai-ml', 'cybersecurity', 'devops', 'computer-vision'];
 
     techIcons.forEach((icon, index) => {
         if (index < professionKeys.length) {
@@ -946,14 +1152,11 @@ function showProfessionModal(professionKey, triggerEl) {
         projectsSection.appendChild(projectsContainer);
     }
     
-    // Show modal - prevent page scroll and center perfectly
-    document.body.style.overflow = 'hidden';
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${window.scrollY}px`;
-    document.body.style.width = '100%';
-    
-    modal.style.display = 'flex';
-    modal.classList.add('active');
+    // Keep the viewport width stable while the modal prevents page scrolling.
+    modal.inert = false;
+    modal.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('profession-modal-open');
+    requestAnimationFrame(() => modal.classList.add('active'));
     
     // Focus management
     setTimeout(() => {
@@ -1204,7 +1407,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // Simplified initialization - no complex animations
 function initSectionAnimations() {
     // Keep sections visible immediately
-    const sections = document.querySelectorAll('.about, .skills-breakdown, .portfolio, .serives, .blog, .contact, .timeline');
+    const sections = document.querySelectorAll('.about, .skills-breakdown, .portfolio, .serives, .open-source, .contact, .timeline');
     sections.forEach(section => {
         section.style.opacity = '1';
         section.style.transform = 'translateY(0)';

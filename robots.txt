@@ -1,16 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap
 Sitemap: https://soumo-git-hub.github.io/My-Portfolio/sitemap.xml
-
-# Crawl-delay
-Crawl-delay: 1
-
-# Disallow sensitive files (if any)
-Disallow: *.zip
-Disallow: *.rar
-
-# Allow important files
-Allow: /index.html
-Allow: /sitemap.xml 

@@ -1,0 +1,197 @@
+# Soumyadyuti Dey — Detailed Professional and Technical Profile
+
+> This document expands the official portfolio of Soumyadyuti Dey. It is a factual, machine-readable companion to `llms.txt`, intended to provide context without overstating experience, research status, project capabilities, or contribution status.
+
+Base URL: https://soumo-git-hub.github.io/My-Portfolio/
+
+## Identity and professional positioning
+
+Soumyadyuti Dey is a software engineer. He is a BCA graduate from The NorthCap University and builds full-stack applications, AI-powered products, and cloud-backed systems. His work spans application development, backend and cloud systems, automation, and cybersecurity-oriented implementation.
+
+His current direction extends beyond product engineering into hands-on exploration of Computer Vision, Visual SLAM, and geometric perception. This is an emerging research-oriented engineering focus, supported by public implementation work and upstream contributions. It is not a claim of a formal research role, academic appointment, or publication record.
+
+Soumyadyuti Dey is the professional name. “Soumo” is appropriate as a reference to the public GitHub handle `Soumo-git-hub`.
+
+## Engineering focus
+
+### Established engineering work
+
+- **Full-stack and backend systems:** building web-facing products, application backends, data pipelines, and integration-oriented software.
+- **AI-powered applications:** applying machine-learning and language-model capabilities in product-oriented workflows; this does not imply authorship of foundation models.
+- **Cloud and DevOps:** AWS, Azure, GCP, container and infrastructure tooling, deployment, CI/CD, and cloud-native system concerns are represented in the portfolio’s skills and service areas.
+- **Cybersecurity engineering:** threat detection, digital-forensics exploration, threat simulation, and incident-response-oriented implementation appear in the portfolio’s experience and projects.
+
+### Current exploration and future research direction
+
+- **Computer Vision:** practical exploration through upstream contributions and engineering work.
+- **Visual SLAM and geometric perception:** active interest in keyframe management, mapping-related software, and perception systems.
+- **3D perception and reconstruction:** research interests, not a claim of completed research output.
+- **Multimodal and video understanding:** an area of interest, but no public project is described here unless it is represented in the official portfolio.
+- **Robustness and evaluation:** engineering interests reflected by regression coverage and edge-case work in upstream pull requests.
+
+## Professional experience
+
+The records below reproduce the current portfolio’s employment and internship information. Dates and descriptions should be updated here whenever the portfolio changes.
+
+### Tynari — Full Stack Developer – AI/ML
+
+**Jan 2026 – Present**
+
+Architected and developed the core frontend and backend of a scalable SaaS platform. The portfolio describes a modular, decoupled architecture spanning the landing page, dashboard, and backend services to support maintainability and future growth.
+
+### Gurugram Police — Cybersecurity Intern
+
+**Jun 2026**
+
+Developed “Cryptical,” described in the portfolio as a crypto-forensic intelligence platform using Python and local language models. The work included an adaptive threat engine and exploration of OSINT for digital forensics and cyber policing.
+
+### Yume — Software Development Engineer
+
+**Oct 2025 – Dec 2025**
+
+Worked on a City Data Pipeline with PostgreSQL and GraphQL for web/mobile platforms, plus a Python ingestion engine for scraping automation and cloud storage.
+
+### Amroha Police (U.P) — Cybersecurity Intern
+
+**Jun – Jul 2025**
+
+Worked on threat-detection projects and gained hands-on exposure to digital-forensics and cybersecurity fundamentals.
+
+### ThinkDex — System Engineer Intern
+
+**Apr – Jun 2025**
+
+Developed and deployed a WebRTC-based website and implemented DevOps practices for CI/CD and infrastructure automation.
+
+### Pikeazy — Application Test Engineer Intern
+
+**May – Jul 2024**
+
+Fixed bugs, improved app optimisation, and supported testing and quality assurance for new application features.
+
+## Selected projects
+
+The official portfolio presents project summaries and selected public links. Technologies, production status, architecture, and performance claims not stated by those sources are intentionally omitted.
+
+### ArchGen
+
+**Category:** AI / cloud architecture tooling  
+**Problem and approach:** ArchGen parses business requirements and constraints, maps priorities, proposes candidate architectures through a template-plus-AI approach, and renders an interactive diagram for refinement and export. Its public documentation describes system, business, and technical views; cost-aware recommendations; and export to SVG, PNG, PDF, JSON, and Docker Compose.  
+**Published stack:** Next.js 14 App Router, TypeScript, React, Tailwind CSS, shadcn/ui, Next.js API routes, Google Gemini, and a custom SVG renderer.  
+**Public source:** [GitHub repository](https://github.com/Soumo-git-hub/ArchGen).  
+**Status:** A public portfolio project. No public deployment, benchmark, or production-scale claim is made here.
+
+### SentraCore
+
+**Category:** cybersecurity / desktop systems  
+**Problem and approach:** A desktop-oriented threat-intelligence project for system monitoring, process and network analysis, alerting, and proactive threat-protection workflows.  
+**Published stack:** React, Tauri, Tailwind CSS, Vite, Rust, `sysinfo`, Tokio, Python, ChromaDB, and machine-learning components are listed in the public repository.  
+**Public source:** [GitHub repository](https://github.com/Soumo-git-hub/SentraCore).  
+**Status:** A portfolio project; no independent security-efficacy or production-readiness claim is made here.
+
+### AI News Aggregator
+
+**Category:** AI-assisted information application  
+**Problem and approach:** A modular web application for preference-aware news feeds, article fetching and caching, content summarisation, saved-article/history workflows, and text-to-speech support.  
+**Published stack and direction:** The public repository identifies Python and JavaScript, spaCy topic modelling, Flask, SQLite, information retrieval, and a roadmap toward semantic search and multi-granular summarisation.  
+**Public source:** [GitHub repository](https://github.com/Soumo-git-hub/AI-News-Aggregator).
+
+### AVAS (Advanced Voice Assistance System)
+
+**Category:** voice assistant / automation  
+**Problem and approach:** The portfolio describes a Python-based assistant combining voice recognition, automation, API integration, hotword detection, multithreading, and privacy-first local execution.  
+**Public source:** [GitHub repository](https://github.com/Soumo-git-hub/AVAS).
+
+### On Beat
+
+**Category:** wellness web application  
+**Problem and approach:** The portfolio describes interactive yoga, meditation, and physiotherapy modules with visual and instructional support.  
+**Public source:** [portfolio-linked announcement](https://www.linkedin.com/posts/soumyadyuti-dey-245sd_ncuinnovation-cmrhackfest-hackathonchampions-activity-7293157726975578116-4i0r).  
+**Scope note:** This is not presented as medical advice or a clinically validated product.
+
+### Scribe and other unverified project names
+
+The About content mentions “Scribe” as an AI-powered note assistant, but the current public portfolio does not provide a distinct repository, live demo, architecture description, or technical stack for a project under that exact name. It is therefore not expanded into a detailed project profile here. “UnReel” and “Asansync” are not represented in the current portfolio source and are intentionally omitted until public, factual project evidence is available.
+
+## Upstream open-source contributions
+
+Contribution status was checked against the linked GitHub pull-request pages on 30 November 2026. Statuses can change and should be rechecked before reusing this document in a release.
+
+### Apache Iceberg / PyIceberg — PR #4088
+
+**Repository:** [`apache/iceberg-python`](https://github.com/apache/iceberg-python)  
+**Pull request:** [REST: Preserve view metadata location (#4088)](https://github.com/apache/iceberg-python/pull/4088)  
+**Status:** **Merged** on 25 October 2026.  
+**Contribution:** Preserved REST catalog `metadata-location` values on `View.metadata_location`, propagated the response field through `RestCatalog._response_to_view`, and aligned equality handling.  
+**Why it matters:** Consumers can access view metadata locations returned by a REST catalog instead of silently losing that response detail.  
+**Validation:** The pull request records regression coverage for view creation, loading, registration, and REST integration; it reports 191 passing focused tests.
+
+### Kornia — PR #6554
+
+**Repository:** [`kornia/kornia`](https://github.com/kornia/kornia)  
+**Pull request:** [fix(geometry): handle empty batches in 2D and 3D box crops (#6554)](https://github.com/kornia/kornia/pull/6554)  
+**Status:** **Merged** on 6 November 2026.  
+**Contribution:** Added empty-batch guards to `crop_by_boxes` and `crop_by_boxes3d`, avoiding an `IndexError` when no destination boxes exist.  
+**Why it matters:** The geometry API returns well-defined empty output shapes while retaining nonempty behavior, validation, public signatures, and tensor semantics.  
+**Validation:** The pull request records regression tests for both public functions and focused CPU float32/float64 testing under Python 3.11 and 3.12; it reports 182 passing tests and one warning for the named test modules.
+
+### Kornia-SLAM — PR #170
+
+**Repository:** [`kornia/kornia-slam`](https://github.com/kornia/kornia-slam)  
+**Pull request:** [refactor(slam): consolidate keyframe management (#170)](https://github.com/kornia/kornia-slam/pull/170)  
+**Status:** **Open** as checked on 30 November 2026; it is not merged or accepted.  
+**Contribution:** Proposes consolidated keyframe management under `mapping/keyframes/`, with independently configurable insertion and culling strategies while retaining existing defaults and compatibility safeguards.  
+**Why it matters:** The proposal makes keyframe policy architecture more explicit for Visual SLAM mapping workflows without claiming a completed upstream acceptance.
+
+### Kornia-SLAM — PR #216
+
+**Repository:** [`kornia/kornia-slam`](https://github.com/kornia/kornia-slam)  
+**Pull request:** [feat(slam): add configurable keyframe insertion (#216)](https://github.com/kornia/kornia-slam/pull/216)  
+**Status:** **Open** as checked on 30 November 2026; it is a follow-up to #170, split out in maintainer review.  
+**Contribution:** Proposes explicit `FrameBased` and `Parallax` keyframe-insertion strategies while retaining the existing default admission behavior and timing safeguards.
+
+### OpenCV — PR #31116
+
+**Repository:** [`opencv/opencv`](https://github.com/opencv/opencv)  
+**Pull request:** [objdetect: support inverted QR codes in single-code APIs (#31116)](https://github.com/opencv/opencv/pull/31116)  
+**Status:** **Open** as checked on 30 November 2026; recheck upstream before reusing a status-dependent statement.  
+**Contribution:** Proposes inverted QR-code support in single-code detection/decoding APIs while preserving normal-polarity behavior and adding regression coverage.
+
+## Technical skills and capabilities
+
+The portfolio’s skills section lists technologies used or studied. Listing a technology here does not claim equal depth in every tool.
+
+- **Cloud platforms:** AWS, Azure, GCP, DigitalOcean.
+- **Languages and frameworks:** Python, JavaScript, Java, C, C++, Rust, Go, Bash, React, Node.js, Next.js, Flask, Express.js.
+- **DevOps and infrastructure:** Docker, Kubernetes, Terraform, Ansible, Prometheus, GitHub Actions, Jenkins.
+- **Operating systems:** Linux, Windows Server, Ubuntu, CentOS.
+- **AI/ML tools:** TensorFlow, PyTorch, Jupyter, Pandas, NumPy, OpenCV, scikit-learn, Keras, Hugging Face.
+- **Cybersecurity tools:** Nmap, Wireshark, Metasploit, Burp Suite, OWASP ZAP.
+
+## Achievements and recognition
+
+The following records reproduce the portfolio’s achievement cards. No external verification links are provided in the portfolio, so they should be treated as owner-published claims unless a direct source is later added.
+
+- **CMR Hackfest 2.0:** National-level hackathon winner, Hyderabad, January–February 2025; portfolio states competition against 1,700 teams and a ₹40,000 prize.
+- **NCU Hackutsav 1.0:** Gurugram, October 2024; portfolio states competition against 70 teams and a ₹15,000 prize.
+- **SGT Innoverse Hackathon:** February 2025; portfolio states competition against 100 teams and a ₹10,000 prize.
+- **Google Cloud Arcade Winner:** Gurugram, July–December 2023.
+- **SeamEdu Award 2025:** Portfolio describes recognition for a best-performing web application in an inter-state university competition.
+
+The About content also names AWS Educate “Introduction to Cloud 101” and DeepLearning.AI + AWS “Generative AI with Large Language Models.” The current portfolio does not provide issuance links, so they are not represented here as independently verified credentials.
+
+## Canonical sources and contact
+
+- [Portfolio](https://soumo-git-hub.github.io/My-Portfolio/)
+- [About](https://soumo-git-hub.github.io/My-Portfolio/#about)
+- [Experience](https://soumo-git-hub.github.io/My-Portfolio/#timeline)
+- [Open Source Contributions](https://soumo-git-hub.github.io/My-Portfolio/#open-source)
+- [Projects](https://soumo-git-hub.github.io/My-Portfolio/#portfolio)
+- [GitHub](https://github.com/Soumo-git-hub)
+- [LinkedIn](https://www.linkedin.com/in/soumyadyuti-dey-245sd/)
+- [Medium](https://medium.com/@deysoumyadyuti)
+- [Email](mailto:deysoumyadyuti@gmail.com)
+
+## Maintenance guidance
+
+Update this file whenever an experience entry, project description/link, contribution state, or public profile changes. Recheck open pull requests before describing them as merged. Add new projects only when a public portfolio entry and a factual supporting link exist. Do not add metrics, affiliations, publications, client work, or research credentials without a public source.

@@ -4,6 +4,14 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+        (function (root, win) {
+            root.classList.add('hero-reveal-pending', 'nav-reveal-pending');
+            win.setTimeout(function () {
+                root.classList.remove('hero-reveal-pending', 'nav-reveal-pending');
+            }, 600);
+        }(document.documentElement, window));
+    </script>
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://unpkg.com https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://unpkg.com; img-src 'self' data: https: blob:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; frame-src 'none'; object-src 'none'; base-uri 'self';">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
@@ -19,6 +27,7 @@
     
     <!-- Canonical URL -->
     <link rel="canonical" href="https://soumo-git-hub.github.io/My-Portfolio/" />
+    <link rel="describedby" href="llms.txt" />
     
     <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="Soumyadyuti Dey - Software Engineer" />
@@ -150,11 +159,11 @@
             <a href="#home" class="active">Home</a>
             <a href="#about">About</a>
             <a href="#timeline">Experience</a>
+            <a href="#open-source">Open Source</a>
+            <a href="#portfolio">Projects</a>
             <a href="#achievements">Achievements</a>
             <a href="#skills">Skills</a>
             <a href="#service">Service</a>
-            <a href="#portfolio">Projects</a>
-            <a href="#blog">Blog</a>
             <a href="#contact">Contact</a>
         </nav>
 
@@ -166,15 +175,16 @@
     <!-- Home Section Design  -->
     <section class="home" id="home">
         <div class="home-content">
-            <h3>Hello, I am</h3>
-            <h1>Soumyadyuti Dey</h1>
-            <p>
-                Software engineer with experience building full-stack applications, AI-powered systems, and cloud-based solutions. Currently exploring Computer Vision, Visual SLAM, and geometric vision through open-source engineering.
-            </p>
+            <p class="hero-greeting">Hello, I am</p>
+            <h1><span>Soumyadyuti</span><span>Dey</span></h1>
+            <p class="hero-summary">Building full-stack and AI-powered systems, with a growing focus on Computer Vision, Visual SLAM, and geometric perception.</p>
 
             <div class="social-media">
                 <a href="https://www.linkedin.com/in/soumyadyuti-dey-245sd/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" data-allow-default="true"><i class='bx bxl-linkedin-square'></i></a>
-                <a href="https://github.com/Soumo-git-hub" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" data-allow-default="true"><i class='bx bxl-github'></i></a>
+                <a class="hero-github-profile-trigger" href="https://github.com/Soumo-git-hub" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" data-allow-default="true"><i class='bx bxl-github'></i></a>
+                <div class="open-source-profile-preview hero-github-profile-preview" aria-hidden="true">
+                    <img src="https://githubcard.com/Soumo-git-hub.svg?d=HsmTlYvCaSFG" alt="" width="1200" height="630" loading="lazy" decoding="async">
+                </div>
                 <a href="https://x.com/SoumyadyutiDey" target="_blank" rel="noopener noreferrer" aria-label="X Profile" data-allow-default="true">
                     <svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor">
                         <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
@@ -218,7 +228,7 @@
             <button class="tech-satellite satellite-2" aria-label="AI/ML Engineering" tabindex="0"><i class='bx bx-brain'></i></button>
             <button class="tech-satellite satellite-3" aria-label="Cybersecurity" tabindex="0"><i class='bx bx-shield-quarter'></i></button>
             <button class="tech-satellite satellite-4" aria-label="DevOps" tabindex="0"><i class='bx bx-server'></i></button>
-            <button class="tech-satellite satellite-5" aria-label="Forensics Analyst" tabindex="0"><i class='bx bx-search-alt-2'></i></button>
+            <button class="tech-satellite satellite-5" aria-label="Computer Vision" tabindex="0"><i class='bx bx-show'></i></button>
         </div>
         
         <div class="data-stream">
@@ -228,7 +238,8 @@
         </div>
 
         <div class="home-img">
-            <img src="assets/images/myimage.png" alt="Soumyadyuti Dey, Software Engineer" loading="eager" />
+            <canvas class="hero-perception-hatch" aria-hidden="true"></canvas>
+            <img src="assets/images/myimage.png" alt="Soumyadyuti Dey, Software Engineer" width="1200" height="1200" loading="eager" decoding="async" fetchpriority="high" />
         </div>
     </section>
 
@@ -239,35 +250,41 @@
         <button class="tech-satellite" aria-label="AI/ML Engineering" tabindex="0"><i class='bx bx-brain'></i></button>
         <button class="tech-satellite" aria-label="Cybersecurity" tabindex="0"><i class='bx bx-shield-quarter'></i></button>
         <button class="tech-satellite" aria-label="DevOps" tabindex="0"><i class='bx bx-server'></i></button>
-        <button class="tech-satellite" aria-label="Forensics Analyst" tabindex="0"><i class='bx bx-search-alt-2'></i></button>
+        <button class="tech-satellite" aria-label="Computer Vision" tabindex="0"><i class='bx bx-show'></i></button>
       </div>
     </section>
 
     <!-- About Section Design -->
     <section class="about" id="about" data-aos="fade-up">
-        <div class="about-img">
-            <img src="assets/images/about.png" alt="Portrait of Soumyadyuti Dey" loading="lazy" />
-        </div>
-        <div class="about-content">
-            <h2 class="heading">About <span>Me</span></h2>
-            <p>
-                I am Soumyadyuti Dey, a Software Engineer who completed a Bachelor of Computer Applications (BCA) at The NorthCap University in 2026. My experience spans full-stack development, AI-powered applications, backend systems, cloud infrastructure, and cybersecurity.
-                <button id="about-read-more-btn" class="about-read-more-btn" style="margin-left: 8px; font-size: 1.2rem; padding: 2px 10px; border-radius: 1rem; border: 1px solid var(--main-color); background: var(--card-bg); color: var(--main-color); cursor: pointer; transition: background 0.2s, color 0.2s;">Read More</button>
-            </p>
-            <div id="about-more-text" style="display: none; margin-top: 0.5rem; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.6s cubic-bezier(0.4,0,0.2,1), opacity 0.5s;">
-                <p>
-                    My technical journey spans cloud architecture (AWS, Azure, GCP), full-stack development, AI/ML engineering with a focus on intelligent pipelines and LLM-based tools, and cybersecurity implementation including threat simulation and incident response. I've built projects such as "On Beat" wellness web app, "Scribe" AI-powered note assistant, "AVAS" advanced voice assistant, and "SentraCore" cybersecurity desktop bot for real-time threat management.
-                </p>
-                <p>
-                    I gained practical experience as a System Engineer intern at ThinkDex, working on AWS deployment, WebRTC, and backend efficiency. My achievements include winning multiple hackathons (National-level, NCU Hackutsav, SGT Innoverse) with prizes totaling ₹65,000, and securing certifications in AWS Educate "Introduction to Cloud 101" and DeepLearning.AI + AWS "Generative AI with Large Language Models."
-                </p>
-                <p>
-                    I maintain an active presence on GitHub showcasing cloud architecture demos, ML pipelines, and DevOps setups, and share Postman public API collections. I combine hands-on software engineering, cloud-native deployment, and AI/ML implementation to build reliable systems, while developing deeper interests in Computer Vision, including Visual SLAM and geometric vision, through research-oriented engineering.
-                    <button id="about-read-less-btn" class="about-read-more-btn" style="margin-left: 8px; font-size: 1.2rem; padding: 2px 10px; border-radius: 1rem; border: 1px solid var(--main-color); background: var(--card-bg); color: var(--main-color); cursor: pointer; transition: background 0.2s, color 0.2s;">Read Less</button>
-                </p>
+        <figure class="about-media">
+            <div class="about-image-wrap">
+                <img src="assets/images/about.png" alt="Soumyadyuti Dey speaking at a podium" loading="lazy" decoding="async" />
             </div>
-            <a href="https://www.linkedin.com/in/soumyadyuti-dey-245sd/" class="btn" target="_blank" rel="noopener noreferrer">View Profile</a>
-        </div>
+            <figcaption><span class="about-caption-line">&ldquo;Building with intelligence,</span><span class="about-caption-line">designing for you.&rdquo;</span></figcaption>
+        </figure>
+        <article class="about-content">
+            <h2 class="heading"><span class="about-heading-primary">About</span><span>Me</span></h2>
+            <div class="about-copy">
+                <p>I'm a software engineer and BCA graduate from The NorthCap University, with hands-on experience building full-stack applications, AI-powered products, and cloud-backed systems. Beyond product development, I'm developing a deeper interest in Computer Vision, Visual SLAM, and geometric perception through hands-on implementation and open-source contributions.<span id="about-more-text" class="about-more-text" hidden>My technical journey spans cloud architecture (AWS, Azure, GCP), full-stack development, AI/ML engineering with a focus on intelligent pipelines and LLM-based tools, and cybersecurity implementation including threat simulation and incident response. I've built projects such as "On Beat" wellness web app, "Scribe" AI-powered note assistant, "AVAS" advanced voice assistant, and "SentraCore" cybersecurity desktop bot for real-time threat management. I gained practical experience as a System Engineer intern at ThinkDex, working on AWS deployment, WebRTC, and backend efficiency. My achievements include winning multiple hackathons (National-level, NCU Hackutsav, SGT Innoverse) with prizes totaling &#8377;65,000, and securing certifications in AWS Educate "Introduction to Cloud 101" and DeepLearning.AI + AWS "Generative AI with Large Language Models." I maintain an active presence on GitHub showcasing cloud architecture demos, ML pipelines, and DevOps setups, and share Postman public API collections. I combine hands-on software engineering, cloud-native deployment, and AI/ML implementation to build reliable systems, while developing deeper interests in Computer Vision, including Visual SLAM and geometric vision, through research-oriented engineering.</span></p>
+            </div>
+            <div class="about-actions">
+                <button id="about-read-more-btn" class="about-disclosure" type="button" aria-expanded="false" aria-controls="about-more-text">
+                    <span>Read More</span><i class="bx bx-plus" aria-hidden="true"></i>
+                </button>
+                <div class="about-ai-menu">
+                    <button id="about-ai-trigger" class="btn about-ai-trigger" type="button" aria-expanded="false" aria-haspopup="menu" aria-controls="about-ai-options">Ask AI About Me <i class="bx bx-search-alt-2" aria-hidden="true"></i></button>
+                    <div id="about-ai-options" class="about-ai-options" role="menu" aria-label="Choose an AI assistant" hidden>
+                        <div class="about-ai-option-list">
+                            <a href="https://chatgpt.com/" data-ai-provider="chatgpt" role="menuitem" target="_blank" rel="noopener noreferrer"><span class="about-ai-option-label"><span class="ai-provider-mark" aria-hidden="true"><img class="ai-provider-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/chatgpt.svg" alt="" width="18" height="18"><i class="ai-provider-fallback bx bx-message-rounded-dots" hidden></i></span><span>ChatGPT</span></span><i class="bx bx-link-external" aria-hidden="true"></i></a>
+                            <a href="https://claude.ai/new" data-ai-provider="claude" role="menuitem" target="_blank" rel="noopener noreferrer"><span class="about-ai-option-label"><span class="ai-provider-mark"><img class="ai-provider-logo" src="https://cdn.simpleicons.org/anthropic/D97757" alt="" aria-hidden="true" width="18" height="18"><span class="ai-provider-fallback" aria-hidden="true" hidden>AI</span></span><span>Claude</span></span><i class="bx bx-link-external" aria-hidden="true"></i></a>
+                            <a href="https://gemini.google.com/app" data-ai-provider="gemini" role="menuitem" target="_blank" rel="noopener noreferrer"><span class="about-ai-option-label"><span class="ai-provider-mark"><img class="ai-provider-logo" src="https://cdn.simpleicons.org/googlegemini/8E75F0" alt="" aria-hidden="true" width="18" height="18"><span class="ai-provider-fallback" aria-hidden="true" hidden>G</span></span><span>Gemini</span></span><i class="bx bx-link-external" aria-hidden="true"></i></a>
+                            <a href="https://www.perplexity.ai/" data-ai-provider="perplexity" role="menuitem" target="_blank" rel="noopener noreferrer"><span class="about-ai-option-label"><span class="ai-provider-mark"><img class="ai-provider-logo" src="https://cdn.simpleicons.org/perplexity/20B8CD" alt="" aria-hidden="true" width="18" height="18"><span class="ai-provider-fallback" aria-hidden="true" hidden>P</span></span><span>Perplexity</span></span><i class="bx bx-link-external" aria-hidden="true"></i></a>
+                            <a href="https://grok.com/" data-ai-provider="grok" role="menuitem" target="_blank" rel="noopener noreferrer"><span class="about-ai-option-label"><span class="ai-provider-mark" aria-hidden="true"><img class="ai-provider-logo" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/grok.svg" alt="" width="18" height="18"><i class="ai-provider-fallback bx bx-atom" hidden></i></span><span>Grok</span></span><i class="bx bx-link-external" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
     </section>
 
     <!-- Timeline/Experience Section -->
@@ -784,7 +801,103 @@
         <button id="show-more-projects-btn" class="btn" style="margin: 2rem auto 0; display: block;">Show More</button>
     </section>
 
-    <!-- Blog/Articles Section -->
+    <!-- Open-source contribution records. Each article is the canonical static dataset for this section. -->
+    <section class="open-source" id="open-source" data-aos="fade-up" aria-labelledby="open-source-heading">
+        <div class="open-source-heading-row">
+            <div>
+                <h2 class="heading" id="open-source-heading">Open Source <span>Contributions</span></h2>
+                <p class="open-source-intro">Contributing to established open-source projects across data infrastructure, computer vision, and Visual SLAM.</p>
+            </div>
+            <div class="open-source-profile-preview-wrap">
+                <a class="open-source-profile-link" href="https://github.com/Soumo-git-hub" target="_blank" rel="noopener noreferrer">GitHub profile <i class="bx bx-link-external" aria-hidden="true"></i></a>
+                <div class="open-source-profile-preview">
+                    <img src="https://githubcard.com/Soumo-git-hub.svg?d=HsmTlYvCaSFG" alt="GitHub profile card for Soumo-git-hub" width="1200" height="630" loading="lazy" decoding="async">
+                </div>
+            </div>
+        </div>
+
+        <dl class="contribution-summary" aria-label="Selected upstream contribution summary">
+            <div><dt>Organizations</dt><dd>7</dd></div>
+            <div><dt>Upstream repositories</dt><dd>8</dd></div>
+            <div><dt>Selected pull requests</dt><dd>9</dd></div>
+            <div><dt>Merged pull requests</dt><dd>5</dd></div>
+        </dl>
+
+        <div class="contribution-toolbar">
+            <p id="contribution-position" class="contribution-position" aria-live="polite">Contribution 1 of 5</p>
+            <div class="contribution-controls" aria-label="Contribution carousel controls">
+                <button class="contribution-nav" type="button" data-contribution-prev aria-label="Previous contribution"><i class="bx bx-left-arrow-alt" aria-hidden="true"></i></button>
+                <button class="contribution-nav" type="button" data-contribution-next aria-label="Next contribution"><i class="bx bx-right-arrow-alt" aria-hidden="true"></i></button>
+            </div>
+        </div>
+
+        <div class="contribution-carousel" data-contribution-carousel tabindex="0" role="region" aria-roledescription="carousel" aria-label="Selected open-source pull requests">
+            <article class="contribution-card" data-contribution data-priority="5" data-state="merged" data-repository="apache/iceberg-python" data-pr="4088" data-domain="Data infrastructure / REST catalog" data-language="Python" data-target="main" data-files="4" data-additions="18" data-deletions="2" data-issue="#4073" data-issue-url="https://github.com/apache/iceberg-python/issues/4073" data-date="Merged 25 Oct 2026" data-url="https://github.com/apache/iceberg-python/pull/4088">
+                <header class="contribution-card-header"><img class="contribution-org-logo" src="https://github.com/apache.png?size=96" width="48" height="48" alt="Apache logo" loading="lazy"><div><p class="contribution-org">Apache Iceberg</p><p class="contribution-repository">apache/iceberg-python</p></div><span class="pr-state pr-state-merged"><i class="bx bx-git-merge" aria-hidden="true"></i>Merged</span></header>
+                <div class="contribution-card-main"><p class="pr-identity"><i class="bx bx-git-pull-request" aria-hidden="true"></i>Pull request #4088</p><h3>REST: Preserve view metadata location</h3><p class="contribution-description">Preserved metadata locations returned by REST catalog view responses and exposed them through the Python client, improving catalog-view metadata handling.</p></div>
+                <footer class="contribution-card-footer"><span class="contribution-language">Python</span><button class="contribution-inspect" type="button" aria-expanded="false" aria-controls="contribution-inspector">Inspect change</button><a href="https://github.com/apache/iceberg-python/pull/4088" target="_blank" rel="noopener noreferrer">View PR <i class="bx bx-link-external" aria-hidden="true"></i></a></footer>
+            </article>
+
+            <article class="contribution-card" data-contribution data-priority="1" data-state="merged" data-repository="kornia/kornia" data-pr="6554" data-domain="Differentiable computer vision" data-language="Python" data-target="main" data-files="5" data-additions="56" data-deletions="0" data-date="Merged 6 Nov 2026" data-url="https://github.com/kornia/kornia/pull/6554">
+                <header class="contribution-card-header"><img class="contribution-org-logo" src="https://github.com/kornia.png?size=96" width="48" height="48" alt="Kornia logo" loading="lazy"><div><p class="contribution-org">Kornia</p><p class="contribution-repository">kornia/kornia</p></div><span class="pr-state pr-state-merged"><i class="bx bx-git-merge" aria-hidden="true"></i>Merged</span></header>
+                <div class="contribution-card-main"><p class="pr-identity"><i class="bx bx-git-pull-request" aria-hidden="true"></i>Pull request #6554</p><h3>fix(geometry): handle empty batches in 2D and 3D box crops</h3><p class="contribution-description">Improved the robustness of geometric crop operations by handling empty batches in 2D and 3D box-processing workflows.</p></div>
+                <footer class="contribution-card-footer"><span class="contribution-language">Python</span><button class="contribution-inspect" type="button" aria-expanded="false" aria-controls="contribution-inspector">Inspect change</button><a href="https://github.com/kornia/kornia/pull/6554" target="_blank" rel="noopener noreferrer">View PR <i class="bx bx-link-external" aria-hidden="true"></i></a></footer>
+            </article>
+
+            <article class="contribution-card" data-contribution data-priority="2" data-state="open" data-repository="opencv/opencv" data-pr="31116" data-domain="Computer vision / object detection" data-language="C++" data-target="5.x" data-files="2" data-additions="87" data-deletions="5" data-issue="#30588" data-issue-url="https://github.com/opencv/opencv/issues/30588" data-url="https://github.com/opencv/opencv/pull/31116">
+                <header class="contribution-card-header"><img class="contribution-org-logo" src="https://github.com/opencv.png?size=96" width="48" height="48" alt="OpenCV logo" loading="lazy"><div><p class="contribution-org">OpenCV</p><p class="contribution-repository">opencv/opencv</p></div><span class="pr-state pr-state-open"><i class="bx bx-git-pull-request" aria-hidden="true"></i>Open</span></header>
+                <div class="contribution-card-main"><p class="pr-identity"><i class="bx bx-git-pull-request" aria-hidden="true"></i>Pull request #31116</p><h3>objdetect: support inverted QR codes in single-code APIs</h3><p class="contribution-description">Proposed support for inverted QR codes in single-code detection and decoding APIs, preserving normal-polarity behavior and introducing regression coverage.</p></div>
+                <footer class="contribution-card-footer"><span class="contribution-language">C++</span><button class="contribution-inspect" type="button" aria-expanded="false" aria-controls="contribution-inspector">Inspect change</button><a href="https://github.com/opencv/opencv/pull/31116" target="_blank" rel="noopener noreferrer">View PR <i class="bx bx-link-external" aria-hidden="true"></i></a></footer>
+            </article>
+
+            <article class="contribution-card" data-contribution data-priority="3" data-state="open" data-repository="kornia/kornia-slam" data-pr="170" data-domain="Visual SLAM / mapping" data-language="Rust" data-target="main" data-files="21" data-additions="1668" data-deletions="850" data-date="Opened 23 Oct 2026" data-url="https://github.com/kornia/kornia-slam/pull/170">
+                <header class="contribution-card-header"><img class="contribution-org-logo" src="https://github.com/kornia.png?size=96" width="48" height="48" alt="Kornia logo" loading="lazy"><div><p class="contribution-org">Kornia-SLAM</p><p class="contribution-repository">kornia/kornia-slam</p></div><span class="pr-state pr-state-open"><i class="bx bx-git-pull-request" aria-hidden="true"></i>Open</span></header>
+                <div class="contribution-card-main"><p class="pr-identity"><i class="bx bx-git-pull-request" aria-hidden="true"></i>Pull request #170</p><h3>refactor(slam): consolidate keyframe management</h3><p class="contribution-description">Proposed a consolidated keyframe-management architecture with configurable insertion and culling strategies for Visual SLAM workflows.</p></div>
+                <footer class="contribution-card-footer"><span class="contribution-language">Rust</span><button class="contribution-inspect" type="button" aria-expanded="false" aria-controls="contribution-inspector">Inspect change</button><a href="https://github.com/kornia/kornia-slam/pull/170" target="_blank" rel="noopener noreferrer">View PR <i class="bx bx-link-external" aria-hidden="true"></i></a></footer>
+            </article>
+
+            <article class="contribution-card" data-contribution data-priority="4" data-state="open" data-repository="kornia/kornia-slam" data-pr="216" data-domain="Visual SLAM / keyframe selection" data-language="Rust" data-target="main" data-files="9" data-additions="259" data-deletions="46" data-date="Opened 28 Nov 2026" data-url="https://github.com/kornia/kornia-slam/pull/216">
+                <header class="contribution-card-header"><img class="contribution-org-logo" src="https://github.com/kornia.png?size=96" width="48" height="48" alt="Kornia logo" loading="lazy"><div><p class="contribution-org">Kornia-SLAM</p><p class="contribution-repository">kornia/kornia-slam</p></div><span class="pr-state pr-state-open"><i class="bx bx-git-pull-request" aria-hidden="true"></i>Open</span></header>
+                <div class="contribution-card-main"><p class="pr-identity"><i class="bx bx-git-pull-request" aria-hidden="true"></i>Pull request #216</p><h3>feat(slam): add configurable keyframe insertion</h3><p class="contribution-description">Proposed configurable keyframe-insertion behavior to improve flexibility in keyframe-selection strategies.</p></div>
+                <footer class="contribution-card-footer"><span class="contribution-language">Rust</span><button class="contribution-inspect" type="button" aria-expanded="false" aria-controls="contribution-inspector">Inspect change</button><a href="https://github.com/kornia/kornia-slam/pull/216" target="_blank" rel="noopener noreferrer">View PR <i class="bx bx-link-external" aria-hidden="true"></i></a></footer>
+            </article>
+
+            <article class="contribution-card" data-contribution data-priority="6" data-state="open" data-repository="home-assistant/core" data-pr="186804" data-domain="Home automation / state tracking" data-language="Python" data-target="dev" data-files="2" data-additions="761" data-deletions="16" data-date="Opened 16 Oct 2026" data-url="https://github.com/home-assistant/core/pull/186804">
+                <header class="contribution-card-header"><img class="contribution-org-logo" src="https://github.com/home-assistant.png?size=96" width="48" height="48" alt="Home Assistant logo" loading="lazy"><div><p class="contribution-org">Home Assistant</p><p class="contribution-repository">home-assistant/core</p></div><span class="pr-state pr-state-open"><i class="bx bx-git-pull-request" aria-hidden="true"></i>Open</span></header>
+                <div class="contribution-card-main"><p class="pr-identity"><i class="bx bx-git-pull-request" aria-hidden="true"></i>Pull request #186804</p><h3>Fix filtered state-change tracking for domains</h3><p class="contribution-description">Proposed corrected state-change tracking for filtered domain workflows in Home Assistant Core.</p></div>
+                <footer class="contribution-card-footer"><span class="contribution-language">Python</span><button class="contribution-inspect" type="button" aria-expanded="false" aria-controls="contribution-inspector">Inspect change</button><a href="https://github.com/home-assistant/core/pull/186804" target="_blank" rel="noopener noreferrer">View PR <i class="bx bx-link-external" aria-hidden="true"></i></a></footer>
+            </article>
+
+            <article class="contribution-card" data-contribution data-priority="7" data-state="merged" data-repository="kubescape/workflows" data-pr="102" data-domain="CI security / GitHub Actions" data-language="Python" data-target="main" data-files="7" data-additions="38" data-deletions="39" data-date="Merged 7 Oct 2026" data-url="https://github.com/kubescape/workflows/pull/102">
+                <header class="contribution-card-header"><img class="contribution-org-logo" src="https://github.com/kubescape.png?size=96" width="48" height="48" alt="Kubescape logo" loading="lazy"><div><p class="contribution-org">Kubescape</p><p class="contribution-repository">kubescape/workflows</p></div><span class="pr-state pr-state-merged"><i class="bx bx-git-merge" aria-hidden="true"></i>Merged</span></header>
+                <div class="contribution-card-main"><p class="pr-identity"><i class="bx bx-git-pull-request" aria-hidden="true"></i>Pull request #102</p><h3>ci: pin GitHub Actions to commit SHAs</h3><p class="contribution-description">Pinned GitHub Actions to immutable commit SHAs in workflow configuration.</p></div>
+                <footer class="contribution-card-footer"><span class="contribution-language">Python</span><button class="contribution-inspect" type="button" aria-expanded="false" aria-controls="contribution-inspector">Inspect change</button><a href="https://github.com/kubescape/workflows/pull/102" target="_blank" rel="noopener noreferrer">View PR <i class="bx bx-link-external" aria-hidden="true"></i></a></footer>
+            </article>
+
+            <article class="contribution-card" data-contribution data-priority="8" data-state="merged" data-repository="RogueAlg0/taken" data-pr="417" data-domain="MCP / developer tooling" data-language="Python" data-target="main" data-files="3" data-additions="30" data-deletions="12" data-date="Merged 4 Oct 2026" data-url="https://github.com/RogueAlg0/taken/pull/417">
+                <header class="contribution-card-header"><img class="contribution-org-logo" src="https://github.com/RogueAlg0.png?size=96" width="48" height="48" alt="RogueAlg0 logo" loading="lazy"><div><p class="contribution-org">Taken</p><p class="contribution-repository">RogueAlg0/taken</p></div><span class="pr-state pr-state-merged"><i class="bx bx-git-merge" aria-hidden="true"></i>Merged</span></header>
+                <div class="contribution-card-main"><p class="pr-identity"><i class="bx bx-git-pull-request" aria-hidden="true"></i>Pull request #417</p><h3>refactor(mcp): deduplicate error payload docs</h3><p class="contribution-description">Deduplicated error-payload documentation in an MCP-focused developer tool.</p></div>
+                <footer class="contribution-card-footer"><span class="contribution-language">Python</span><button class="contribution-inspect" type="button" aria-expanded="false" aria-controls="contribution-inspector">Inspect change</button><a href="https://github.com/RogueAlg0/taken/pull/417" target="_blank" rel="noopener noreferrer">View PR <i class="bx bx-link-external" aria-hidden="true"></i></a></footer>
+            </article>
+
+            <article class="contribution-card" data-contribution data-priority="9" data-state="merged" data-repository="cogvera-labs/next-expo-supabase-agent-harness" data-pr="217" data-domain="Developer tooling / installer UX" data-language="JavaScript" data-target="main" data-files="7" data-additions="102" data-deletions="37" data-date="Merged 3 Oct 2026" data-url="https://github.com/cogvera-labs/next-expo-supabase-agent-harness/pull/217">
+                <header class="contribution-card-header"><img class="contribution-org-logo" src="https://github.com/cogvera-labs.png?size=96" width="48" height="48" alt="Cogvera Labs logo" loading="lazy"><div><p class="contribution-org">Cogvera Labs</p><p class="contribution-repository">cogvera-labs/next-expo-supabase-agent-harness</p></div><span class="pr-state pr-state-merged"><i class="bx bx-git-merge" aria-hidden="true"></i>Merged</span></header>
+                <div class="contribution-card-main"><p class="pr-identity"><i class="bx bx-git-pull-request" aria-hidden="true"></i>Pull request #217</p><h3>feat(installer): print init next steps as a numbered list</h3><p class="contribution-description">Improved installer output with a concise, relevant numbered list of initialization steps.</p></div>
+                <footer class="contribution-card-footer"><span class="contribution-language">JavaScript</span><button class="contribution-inspect" type="button" aria-expanded="false" aria-controls="contribution-inspector">Inspect change</button><a href="https://github.com/cogvera-labs/next-expo-supabase-agent-harness/pull/217" target="_blank" rel="noopener noreferrer">View PR <i class="bx bx-link-external" aria-hidden="true"></i></a></footer>
+            </article>
+        </div>
+
+        <div class="contribution-progress" data-contribution-progress aria-label="Contribution carousel position"></div>
+        <div class="open-source-footer"><a href="https://github.com/pulls?q=is%3Apr+author%3ASoumo-git-hub" target="_blank" rel="noopener noreferrer">Explore all contributions on GitHub <i class="bx bx-link-external" aria-hidden="true"></i></a></div>
+
+        <aside id="contribution-inspector" class="contribution-inspector" role="dialog" aria-modal="false" aria-labelledby="contribution-inspector-title" hidden>
+            <div class="contribution-inspector-topline"><span>Pull request inspector</span></div>
+            <h3 id="contribution-inspector-title"></h3><p data-inspector-repository></p><dl data-inspector-metadata></dl><p data-inspector-description></p><p data-inspector-issue></p><a data-inspector-link target="_blank" rel="noopener noreferrer">Open on GitHub <i class="bx bx-link-external" aria-hidden="true"></i></a>
+        </aside>
+    </section>
+
+    <!-- Legacy writing content retained locally but intentionally removed from the rendered portfolio. -->
+    <template id="legacy-blog-content">
     <section class="blog" id="blog" data-aos="fade-up">
         <h2 class="heading">Blog & <span>Articles</span></h2>
         <div class="blog-container">
@@ -810,6 +923,7 @@
             </div>
         </div>
     </section>
+    </template>
 
     <!-- Contact Section Design -->
     <section class="contact" id="contact" data-aos="fade-up">
@@ -835,7 +949,7 @@
     </section>
 
     <!-- Profession Cards Modal -->
-    <div class="profession-modal" id="profession-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" tabindex="-1">
+    <div class="profession-modal" id="profession-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" aria-hidden="true" tabindex="-1" inert>
         <div class="modal-backdrop" tabindex="-1"></div>
         <div class="modal-container">
                 <div class="modal-header">
@@ -858,57 +972,16 @@
     </footer>
 
     <!-- scroll Reveal  -->
-    <script src="https://unpkg.com/scrollreveal"></script>
     <!-- AOS JS Library  -->
-    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
     <!-- Three.js (loaded at end of body to avoid render-blocking) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <!-- GSAP — spring-physics animation engine (same quality as Framer Motion, vanilla JS) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <!-- Custom JS  -->
-    <script src="assets/js/script.js"></script>
     <!-- Motion animations: hero stagger + heading rule reveal -->
     <script src="assets/js/motion-animations.js"></script>
-
-
-    <!-- Add JS for About Read More Button -->
-    <script>
-      document.addEventListener('DOMContentLoaded', function() {
-        var btn = document.getElementById('about-read-more-btn');
-        var moreText = document.getElementById('about-more-text');
-        var lessBtn = document.getElementById('about-read-less-btn');
-        var aboutSection = document.querySelector('.about');
-        var expanded = false;
-        function showMore() {
-          moreText.style.display = 'block';
-          setTimeout(function() {
-            moreText.style.maxHeight = moreText.scrollHeight + 'px';
-            moreText.style.opacity = 1;
-            if (aboutSection) aboutSection.classList.add('about-expanded');
-          }, 10);
-          btn.style.display = 'none';
-          expanded = true;
-        }
-        function hideMore() {
-          moreText.style.maxHeight = '0';
-          moreText.style.opacity = 0;
-          if (aboutSection) aboutSection.classList.remove('about-expanded');
-          setTimeout(function() {
-            moreText.style.display = 'none';
-            btn.style.display = 'inline-block';
-          }, 600);
-          expanded = false;
-        }
-        if (btn && moreText) {
-          btn.addEventListener('click', showMore);
-        }
-        document.body.addEventListener('click', function(e) {
-          if (e.target && e.target.id === 'about-read-less-btn') {
-            hideMore();
-          }
-        });
-      });
-    </script>
+    <!-- AOS owns one-time section reveals. -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <!-- Custom JS  -->
+    <script src="assets/js/script.js"></script>
 
     <!-- Resume Download Security Modal -->
     <div id="resume-modal" class="resume-modal" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title" aria-describedby="resume-modal-desc" tabindex="-1">
